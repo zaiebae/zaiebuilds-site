@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Zaie Builds makes custom websites for Sarasota shops, with AI that answers texts and missed calls and books appointments while you're working." />
+<meta name="description" content="Zaie Builds makes custom websites for shops anywhere in the US, with an AI receptionist that answers calls and texts and books appointments while you're working." />
 <link rel="icon" href="data:," />
-<title>Zaie Builds — Websites that answer back | Sarasota, FL</title>
-<meta name="claude:search" content="A one-page website for a small web design business that builds sites with AI texting for local shops. Visitors can text a demo shop receptionist, simulate a missed call, and open full demo sites for a tattoo shop, salon, barbershop and restaurant. Black marble background with wine red streaks and baby blue veins, baby blue buttons and an elegant serif.">
+<title>Zaie Builds — Websites that answer back</title>
+<meta name="claude:search" content="A one-page website for a small web design business that builds sites with an AI receptionist that answers calls and texts and books onto a built-in schedule, for shops anywhere in the US. Visitors can watch the AI answer a phone call, text a demo shop, book a time on a demo shop calendar, and see every booking land on the owner schedule. Black marble background with wine red streaks and baby blue accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -727,6 +727,76 @@
   #shopView .shop-topbar .back-btn{background:#9fd3f5;color:#0b1520}
   @media (max-width:760px){body:not(.shop-mode){background-size:1000px}}
 
+  /* ===== built-in scheduling ===== */
+  .owner-cal{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  #shopView .owner-cal{border-top-color:var(--shop-line)}
+  .oc-list{max-height:280px}
+  .oc-empty{color:var(--muted);font-size:14px;padding:12px 0;margin:0}
+  #shopView .oc-empty{color:var(--shop-muted)}
+  .sched{margin-top:40px;background:var(--shop-panel);border:1px solid var(--shop-line);border-radius:calc(var(--shop-radius) + 6px);padding:clamp(20px,3vw,36px);display:grid;gap:30px;max-width:980px}
+  .sched[hidden]{display:none}
+  .sched>*,.sched-step{min-width:0}
+  .sched-step h3{font-family:var(--font-b);font-size:16px;font-weight:700;margin:0 0 12px;color:var(--shop-ink)}
+  .sched-svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .sched-opt,.sched-chip,.sched-day,.sched-time{font:inherit;color:var(--shop-ink);background:transparent;border:1px solid var(--shop-line);border-radius:calc(var(--shop-radius) + 2px);cursor:pointer;transition:border-color .15s,background .15s}
+  .sched-opt{display:grid;gap:3px;text-align:left;padding:14px 16px;min-height:64px}
+  .sched-opt b{font-size:15.5px}
+  .sched-opt span{font-size:13.5px;color:var(--shop-muted)}
+  .sched-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sched-chip{padding:10px 16px;min-height:44px;font-size:15px;font-weight:600}
+  .sched-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .sched-day{flex:none;width:72px;display:grid;justify-items:center;gap:2px;padding:10px 4px;scroll-snap-align:start}
+  .sched-day span,.sched-day small{font-size:12.5px;color:var(--shop-muted)}
+  .sched-day b{font-size:22px;line-height:1.1}
+  .sched-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .sched-time{padding:11px 6px;min-height:44px;font-size:15px;font-weight:600}
+  .sched-opt:hover,.sched-chip:hover,.sched-day:hover:not(:disabled),.sched-time:hover:not(:disabled){border-color:var(--shop-accent)}
+  .sched [aria-pressed="true"]{background:var(--shop-accent);border-color:var(--shop-accent);color:var(--shop-accent-ink)}
+  .sched [aria-pressed="true"] span,.sched [aria-pressed="true"] small{color:inherit;opacity:.85}
+  .sched-day:disabled,.sched-time:disabled{opacity:.38;cursor:not-allowed}
+  .sched-time:disabled{text-decoration:line-through}
+  .sched-hint{color:var(--shop-muted);margin:0;font-size:15px}
+  .sched-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .sched-fields label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--shop-muted)}
+  .sched-fields input{font:inherit;font-size:16px;color:var(--shop-ink);background:var(--shop-bg);border:1px solid var(--shop-line);border-radius:calc(var(--shop-radius) + 2px);padding:12px 14px;min-height:48px}
+  .sched-fields input:focus{outline:2px solid var(--shop-accent);outline-offset:1px}
+  .sched-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:22px;border-top:1px solid var(--shop-line)}
+  .sched-bar p{margin:0;font-weight:600;color:var(--shop-ink);max-width:36em}
+  .sched-bar .shop-btn:disabled{opacity:.45;cursor:not-allowed}
+  .sched-msg{margin:-14px 0 0;color:var(--shop-accent);font-weight:600;font-size:14.5px}
+  .sched-msg:empty{display:none}
+  .sched-note{margin:-18px 0 0;color:var(--shop-muted);font-size:13px}
+  .sched-ok{margin:0;font-weight:700;color:var(--shop-accent);font-size:15px}
+  .sched-done p#schedDoneText{margin:0;font-size:18px;color:var(--shop-ink);max-width:40em}
+  .sched-done .row{display:flex;flex-wrap:wrap;gap:10px}
+  .sched :focus-visible{outline:2px solid var(--shop-accent);outline-offset:2px}
+
+  body>header .nav-call{margin-right:8px;gap:8px}
+  body>header .nav-call svg{width:16px;height:16px}
+  body>main p .btn+.btn{margin-left:10px}
+  @media (max-width:760px){body>main p .btn+.btn{margin:10px 0 0}}
+  @media (max-width:520px){body>header .nav-call .cta-long{display:none}body>header .nav-call .cta-short{display:inline}}
+
+  /* ===== AI phone call demo ===== */
+  .phone-screen{position:relative}
+  .call-ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:linear-gradient(180deg,#1b2430 0%,#121417 55%,#0e0f11 100%);color:#f4f6f8}
+  .call-ui[hidden]{display:none}
+  .call-top{display:grid;justify-items:center;gap:6px;padding:34px 20px 18px;text-align:center}
+  .call-av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:24px;background:#9fd3f5;color:#0b1520;margin-bottom:6px}
+  #shopView .call-av{background:var(--shop-accent);color:var(--shop-accent-ink)}
+  .call-top b{font-size:19px}
+  .call-top span{font-size:14px;color:#aeb9c4;font-variant-numeric:tabular-nums}
+  .call-log{flex:1;overflow-y:auto;padding:4px 18px 10px;display:flex;flex-direction:column;gap:10px}
+  .call-line{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.4}
+  .call-line small{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
+  .call-line p{margin:0}
+  .call-line.ai{background:rgba(159,211,245,.14);border:1px solid rgba(159,211,245,.3);align-self:flex-start}
+  .call-line.cust{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);align-self:flex-end}
+  .call-line.note{align-self:center;background:none;border:0;font-size:12.5px;color:#aeb9c4;padding:2px}
+  .call-actions{display:flex;justify-content:center;padding:14px 0 24px}
+  .call-end{width:62px;height:62px;border-radius:50%;border:0;background:#d23b3b;color:#fff;display:grid;place-items:center;cursor:pointer}
+  .call-end:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -740,7 +810,8 @@
       <a href="#sites">Demo site</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop."><span class="cta-long">Text for a free demo</span><span class="cta-short">Free demo</span></a>
+    <a class="btn btn-ghost nav-call" href="tel:+19417023652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cta-long">Call (941) 702-3652</span><span class="cta-short">Call</span></a>
+    <a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop."><span class="cta-long">Text for a free demo</span><span class="cta-short">Text</span></a>
   </div>
 </header>
 
@@ -750,19 +821,20 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="where">Websites with AI texting for Sarasota shops</p>
+        <p class="where">Websites with an AI receptionist, for shops anywhere in the US</p>
         <h1>A website that <span class="hl">answers back.</span></h1>
-        <p class="lede">You're with a client. Your phone's blowing up. <strong>Zaie Builds</strong> makes custom websites for Sarasota shops with AI built in — it <strong>replies to texts, answers missed calls, and books appointments</strong> while you work.</p>
+        <p class="lede">You're with a client. Your phone's blowing up. <strong>Zaie Builds</strong> makes custom websites for local shops with AI built in — it <strong>answers your calls, replies to texts, and books appointments onto your schedule</strong> while you work.</p>
         <div class="hero-ctas">
           <a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop.">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             Text for a free demo</a>
+          <a class="btn btn-ghost" href="tel:+19417023652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (941) 702-3652</a>
           <a class="btn btn-ghost" href="#demo">Try the live demo
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
         </div>
         <div class="hero-note">
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>See your demo before you pay anything</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Built by Isaiah Good, here in Sarasota</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Done by phone, no matter where you are</span>
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No pressure, no contracts pushed on you</span>
         </div>
       </div>
@@ -837,19 +909,19 @@
 
         <article class="card span2 reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-          <h3>Missed-call text-back</h3>
-          <p>Miss a call, and the caller instantly gets a text from your shop so the conversation — and the booking — doesn't die.</p>
+          <h3>AI that answers your calls</h3>
+          <p>The AI picks up on the first ring, answers questions in a natural voice, and books the caller onto your schedule. If you'd rather take calls yourself, any call you miss gets an instant text back.</p>
           <div class="call-flow" aria-hidden="true">
-            <div><span class="n">1</span><span><b>Call missed</b> while you're busy</span></div>
-            <div><span class="n">2</span><span><b>Auto-text sent</b> in seconds</span></div>
-            <div><span class="n">3</span><span><b>AI books them</b> over text</span></div>
+            <div><span class="n">1</span><span><b>Phone rings</b> while you're busy</span></div>
+            <div><span class="n">2</span><span><b>AI picks up</b> and talks it through</span></div>
+            <div><span class="n">3</span><span><b>Booked</b> on your schedule, confirmation texted</span></div>
           </div>
         </article>
 
         <article class="card span2 reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
           <h3>Booking + reminders</h3>
-          <p>Appointments land on your calendar with automatic reminder texts, so fewer no-shows and no double-bookings.</p>
+          <p>Customers book themselves on your site’s built-in calendar, or by calling or texting the AI. Either way it lands on one schedule with reminder texts, so no double-bookings.</p>
         </article>
 
         <article class="card span2 reveal">
@@ -895,7 +967,7 @@
       <div class="demo-head">
         <div>
           <p class="kicker reveal">Live demo</p>
-          <h2 class="reveal">Don't take my word for it. <span class="dim">Text the demo shop.</span></h2>
+          <h2 class="reveal">Don't take my word for it. <span class="dim">Call or text the demo shop.</span></h2>
           <p class="section-sub reveal">Pick a shop and the whole page becomes that shop's website — services, pricing, team, hours, and its AI receptionist texting in context. Try booking, ask about pricing or walk-ins, even reschedule.</p>
         </div>
         <a class="btn btn-ghost reveal" href="tel:+19417023652">Rather talk it through? Call (941) 702-3652</a>
@@ -946,10 +1018,19 @@
           <div class="phone-screen">
             <div class="phone-head">
               <div class="avatar" id="shopAvatar">BA</div>
-              <div class="who"><b id="shopName">Black Anchor Tattoo Co.</b><span>AI receptionist · replies instantly</span></div>
+              <div class="who"><b id="shopName">Black Anchor Tattoo Co.</b><span>AI receptionist · answers calls and texts</span></div>
               <button class="reset-btn" id="resetChat" type="button">Restart</button>
             </div>
             <div class="chat" id="chat" aria-live="polite"></div>
+            <div class="call-ui" id="callUI" hidden>
+              <div class="call-top">
+                <div class="call-av" id="callAvatar">BA</div>
+                <b id="callName">Black Anchor Tattoo Co.</b>
+                <span id="callStatus">Calling…</span>
+              </div>
+              <div class="call-log" id="callLog" aria-live="polite"></div>
+              <div class="call-actions"><button type="button" class="call-end" id="callEnd" aria-label="End call"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M23 1L1 23"/></svg></button></div>
+            </div>
             <div class="chips" id="chips"></div>
             <form class="chat-form" id="chatForm">
               <label class="sr-only" for="chatInput" style="position:absolute;left:-9999px">Type a message to the demo shop</label>
@@ -963,9 +1044,10 @@
 
         <div class="demo-side">
           <h3>You're the customer. This is what they'd get.</h3>
-          <p>Try booking, ask about hours or pricing, or hit the missed-call button to see the text-back your callers would receive. Watch the owner feed — that's everything you'd see on your end, without lifting a finger.</p>
+          <p>Call the shop to watch the AI answer the phone and book the caller, text it yourself, or try a missed call. Watch the owner feed and schedule: that's everything you'd see on your end, without lifting a finger.</p>
           <div class="try-row">
-            <button class="btn btn-accent" id="missedCall" type="button">
+            <button class="btn btn-accent" id="aiCall" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call the shop</button>
+            <button class="btn btn-ghost" id="missedCall" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M22 2l-7 7M16 2h6v6"/></svg>
               Simulate a missed call</button>
             <button class="btn btn-ghost" id="autoBook" type="button">Watch it book for me</button>
@@ -973,8 +1055,13 @@
 
           <div class="owner">
             <div class="owner-head"><b>What the owner sees</b><span>Live feed</span></div>
-            <p class="sub">Every text, booking, and reminder — logged for you in real time.</p>
+            <p class="sub">Every call, text, booking and reminder, logged for you in real time.</p>
             <div class="feed" id="ownerFeed"></div>
+            <div class="owner-cal">
+              <div class="owner-head"><b>Your schedule</b><span>Fills itself</span></div>
+              <p class="sub">Bookings from calls, texts and your website land here on their own. The first few are samples.</p>
+              <div class="feed oc-list" id="ownerCal"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1013,10 +1100,11 @@
           <ul class="check-list">
             <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Artists &amp; portfolios</b> — each person's work, style, and booking in one tap.</span></li>
             <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Text-first booking</b> — the “Book” button starts a conversation the AI can finish.</span></li>
+            <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Built-in scheduling</b> — customers pick a service, day and open time right on the site.</span></li>
             <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Aftercare, policies, FAQs</b> — answered on the site and over text, so your DMs calm down.</span></li>
             <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Deposits &amp; reminders</b> — fewer no-shows, less awkward chasing.</span></li>
           </ul>
-          <p style="margin:30px 0 0"><a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20saw%20the%20tattoo%20demo.%20Can%20you%20make%20one%20for%20my%20shop%3F">Want one like this? Text me</a></p>
+          <p style="margin:30px 0 0"><a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20saw%20the%20tattoo%20demo.%20Can%20you%20make%20one%20for%20my%20shop%3F">Want one like this? Text me</a> <a class="btn btn-ghost" href="tel:+19417023652">Or call me</a></p>
         </div>
       </div>
     </div>
@@ -1091,12 +1179,16 @@
         <p class="kicker reveal">FAQ</p>
         <h2 class="reveal">Real questions, <span class="dim">straight answers.</span></h2>
         <p class="section-sub reveal">Something else on your mind? Text me — a human (me) answers that one.</p>
-        <p style="margin:28px 0 0" class="reveal"><a class="btn btn-ghost" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20question%20about%20a%20website%20for%20my%20shop%3A%20">Text (941) 702-3652</a></p>
+        <p style="margin:28px 0 0" class="reveal"><a class="btn btn-ghost" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20question%20about%20a%20website%20for%20my%20shop%3A%20">Text (941) 702-3652</a> <a class="btn btn-ghost" href="tel:+19417023652">Call (941) 702-3652</a></p>
       </div>
       <div class="reveal" id="faqList">
         <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do you have to come to my shop?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-a"><p>No. Everything happens over the phone and by text: we talk through your shop, I build your free demo, and you review it from your phone. I work with shops anywhere in the US.</p></div>
+        </div>
+        <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">Will the AI sound like a robot to my customers?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>No — it's set up to text like a person at your front desk would: short, friendly, in your shop's voice. Try the demo above and judge for yourself. And anything sensitive gets handed to you instead of answered by the AI.</p></div>
+          <div class="faq-a"><p>No — it's set up to talk and text like a person at your front desk would: short, friendly, in your shop's voice. Try the demo above and judge for yourself. And anything sensitive gets handed to you instead of answered by the AI.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">Can I take over a conversation myself?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -1136,7 +1228,7 @@
         </div>
         <div class="contact-line">
           <a href="mailto:goodisaiah542@gmail.com?subject=Free%20demo%20website%20for%20my%20shop">goodisaiah542@gmail.com</a>
-          <span style="display:inline-flex;align-items:center;padding:6px 0">Isaiah Good · Sarasota, Florida</span>
+          <span style="display:inline-flex;align-items:center;padding:6px 0">Isaiah Good · Working with shops nationwide, all by phone</span>
         </div>
       </div>
     </div>
@@ -1148,7 +1240,7 @@
     <div class="foot">
       <div>
         <a class="logo" href="#top">Zaie <em>Builds</em></a>
-        <p>Custom websites with AI that answers texts, returns missed calls, and books appointments — built in Sarasota for local shops.</p>
+        <p>Custom websites with AI that answers texts, returns missed calls, and books appointments, built for local shops anywhere in the US. Everything is done over the phone.</p>
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="#what">What it does</a>
@@ -1160,7 +1252,7 @@
         <a href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop.">Text (941) 702-3652</a>
         <a href="tel:+19417023652">Call (941) 702-3652</a>
         <a href="mailto:goodisaiah542@gmail.com?subject=Free%20demo%20website%20for%20my%20shop">goodisaiah542@gmail.com</a>
-        <a href="#contact">Sarasota, FL</a>
+        <a href="#contact">Based in Sarasota, FL · Serving shops nationwide</a>
       </div>
     </div>
     <div class="foot-base">
@@ -1171,8 +1263,8 @@
 </footer>
 
 <div class="mobile-cta">
-  <a class="btn btn-accent" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop.">Text for a free demo</a>
-  <a class="btn btn-ghost" href="#demo" style="background:rgba(21,21,23,.9)">Try the demo</a>
+  <a class="btn btn-accent" href="tel:+19417023652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call now</a>
+  <a class="btn btn-ghost" href="sms:+19417023652?&amp;body=Hey%20Isaiah%2C%20I%20want%20a%20free%20demo%20website%20for%20my%20shop." style="background:rgba(21,21,23,.9)">Text me</a>
 </div>
 
 
@@ -1202,7 +1294,7 @@
         <a href="#shop-gallery" data-shop-scroll="shop-gallery">Gallery</a>
         <a href="#shop-visit" data-shop-scroll="shop-visit">Hours &amp; location</a>
       </nav>
-      <button class="shop-btn" type="button" data-shop-book>Book now</button>
+      <button class="shop-btn" type="button" data-shop-schedule>Book now</button>
     </div>
   </div>
 
@@ -1213,7 +1305,7 @@
       <h1 id="shopHeadline">Ink that means something.</h1>
       <p class="shop-lede" id="shopLede"></p>
       <div class="row">
-        <button class="shop-btn" type="button" data-shop-book id="shopBookCta">Book an appointment</button>
+        <button class="shop-btn" type="button" data-shop-schedule id="shopBookCta">Book an appointment</button>
         <button class="shop-btn ghost" type="button" data-shop-scroll="shop-services">See services &amp; pricing</button>
       </div>
       <div class="shop-facts" id="shopFacts"></div>
@@ -1246,10 +1338,41 @@
     </div>
   </section>
 
+  <section class="shop-section" id="shop-schedule">
+    <div class="wrap">
+      <p class="shop-kicker">Book online</p>
+      <h2 id="schedHead">Book online in under a minute.</h2>
+      <p class="shop-sub" id="schedSub"></p>
+      <form class="sched" id="schedForm" novalidate>
+        <div class="sched-step"><h3 id="schedSvcLabel">Choose a service</h3><div class="sched-svcs" id="schedSvc"></div></div>
+        <div class="sched-step" id="schedWhoWrap"><h3 id="schedWhoLabel">Choose who</h3><div class="sched-chips" id="schedWho"></div></div>
+        <div class="sched-step"><h3 id="schedDayLabel">Pick a day</h3><div class="sched-days" id="schedDays"></div></div>
+        <div class="sched-step"><h3 id="schedTimeLabel">Pick a time</h3><div class="sched-times" id="schedTimes"></div></div>
+        <div class="sched-step"><h3 id="schedYouLabel">Your details</h3>
+          <div class="sched-fields">
+            <label for="schedName">Name<input id="schedName" autocomplete="name"></label>
+            <label for="schedPhone">Mobile number<input id="schedPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(941) 555-0123"></label>
+          </div>
+        </div>
+        <div class="sched-bar"><p id="schedSummary"></p><button class="shop-btn" type="submit" id="schedConfirm">Confirm booking</button></div>
+        <p class="sched-msg" id="schedMsg" role="status"></p>
+        <p class="sched-note">Demo only. No texts are sent.</p>
+      </form>
+      <div class="sched sched-done" id="schedDone" hidden>
+        <p class="sched-ok" id="schedOkTag">Booking confirmed</p>
+        <p id="schedDoneText"></p>
+        <div class="row">
+          <button class="shop-btn" type="button" id="schedSeeCal">See it on the shop’s schedule</button>
+          <button class="shop-btn ghost" type="button" id="schedAgain">Book another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="shop-section alt" id="shop-book">
     <div class="wrap">
-      <p class="shop-kicker">Book by text</p>
-      <h2 id="shopBookHead">Text us. We answer — even after hours.</h2>
+      <p class="shop-kicker">Call or text</p>
+      <h2 id="shopBookHead">Call or text. We answer, even after hours.</h2>
       <p class="shop-sub">This is a live simulation of the shop's AI receptionist. Ask about pricing, hours, or walk-ins, or book start to finish. It only confirms once it has your service, time, and name.</p>
       <div class="shop-book-grid">
         <div id="shopChatSlot"></div>
@@ -1257,7 +1380,8 @@
           <h3 id="shopBookSideHead">You're the customer. This is what you'd get.</h3>
           <p id="shopBookSideText"></p>
           <div class="try-row">
-            <button class="shop-btn" type="button" id="shopMissedCall">Simulate a missed call</button>
+            <button class="shop-btn" type="button" id="shopAiCall">Call the shop</button>
+            <button class="shop-btn ghost" type="button" id="shopMissedCall">Simulate a missed call</button>
             <button class="shop-btn ghost" type="button" id="shopAutoBook">Watch it book for me</button>
           </div>
           <div id="shopOwnerSlot"></div>
@@ -1621,7 +1745,7 @@
     var hrs = state.profile.hours[day.getDay()];
     if (!hrs) return [];
     return state.profile.slots.filter(function(h){
-      return h >= hrs[0] && h < hrs[1] && (afterHour == null || h >= afterHour);
+      return h >= hrs[0] && h < hrs[1] && (afterHour == null || h >= afterHour) && !slotFull(state.key, day, h, null);
     }).map(function(h){
       return {label: dayLabel(day) + ' · ' + fmtHour(h), day: new Date(day), hour: h};
     });
@@ -1734,6 +1858,9 @@
       });
       card.appendChild(tag); card.appendChild(dl);
       chatEl.appendChild(card); scrollChat();
+      var when = parseWhen(b.time);
+      if (changed) removeBookings(state.key, function(x){ return x.src === 'text' && x.name === b.name; });
+      if (when) addBooking(state.key, {day:when.day, hour:when.hour, service:b.service, staff:b.staff || null, name:b.name, src:'text'});
       ownerEvent('cal', (changed ? 'Booking updated: ' : 'New booking: ') + b.service,
         b.name + ' · ' + b.time + (b.staff ? ' · with ' + b.staff : '') + ' — added to the calendar automatically.');
       setTimeout(function(){
@@ -2275,6 +2402,7 @@
   }
 
   function initProfile(key){
+    if (callRun) cancelCall();
     var p = PROFILES[key];
     state = {key:key, profile:p, stage:'idle', booking:null, confirmed:null, offered:null,
              lastService:null, lastTopic:null, greeted:false, rescheduling:false};
@@ -2286,7 +2414,8 @@
     chatEl.innerHTML = ''; chipsEl.innerHTML = ''; feedEl.innerHTML = '';
     busy = false;
     addMsg('Demo conversation · ' + p.name, 'sys');
-    ownerEvent('msg', 'AI receptionist is on', p.name + ' — answering texts and booking 24/7.');
+    ownerEvent('msg', 'AI receptionist is on', p.name + ' — answering calls and texts and booking 24/7.');
+    seedBookings(key); renderCal();
     aiSay(p.greeting, promptChips());
   }
 
@@ -2301,7 +2430,7 @@
   function renderShop(key){
     var p = PROFILES[key];
     shopView.dataset.shop = key;
-    document.title = p.name + ' — Sarasota, FL (Zaie Builds demo)';
+    document.title = p.name + ' (Zaie Builds demo)';
     document.getElementById('shopBrand').textContent = p.name;
     document.getElementById('shopBrandSub').textContent = p.type + ' · Sarasota, Florida';
     document.getElementById('shopTeamLink').textContent = p.teamLabel;
@@ -2315,7 +2444,7 @@
     facts.innerHTML = '';
     [[ICONS.clock, p.hoursText.split('.')[0] + '.'],
      [ICONS.pin, p.address],
-     [ICONS.star, 'Replies by text in seconds — even after hours']].forEach(function(f){
+     [ICONS.star, 'Answers calls and texts, even after hours']].forEach(function(f){
       var s = el('span'); s.innerHTML = f[0];
       s.appendChild(document.createTextNode(f[1]));
       facts.appendChild(s);
@@ -2373,7 +2502,7 @@
       gg.appendChild(fig);
     });
     document.getElementById('shopBookSideText').textContent =
-      'Ask about pricing, hours, or walk-ins — or book start to finish. Watch the owner feed: that’s everything ' +
+      'Call the shop to hear the AI answer the phone, or text it about pricing, hours, or walk-ins and book start to finish. Watch the owner feed: that’s everything ' +
       p.name + ' sees, without anyone picking up a phone.';
     var ht = document.getElementById('shopHoursTable');
     ht.innerHTML = '';
@@ -2411,6 +2540,271 @@
       if (!busy) startBooking(serviceName, staffName);
     }, reduced ? 60 : 550);
   }
+
+  /* ---------- shared schedule: online + AI bookings ---------- */
+  var BOOKINGS = {};
+  var SAMPLE_NAMES = ['Jordan M.','Alexis R.','Chris T.','Dana K.','Sam P.','Taylor W.'];
+  function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function openDaysFor(key, count){
+    var p = PROFILES[key], out = [], base = new Date(); base.setHours(12,0,0,0);
+    for (var i = 1; out.length < count && i < 21; i++){
+      var d = new Date(base); d.setDate(base.getDate() + i);
+      if (p.hours[d.getDay()]) out.push(d);
+    }
+    return out;
+  }
+  function seedBookings(key){
+    if (BOOKINGS[key]) return;
+    var p = PROFILES[key], list = [];
+    openDaysFor(key, 4).forEach(function(d, i){
+      var hrs = p.hours[d.getDay()];
+      var picks = [hrs[0] + 0.5 + (i % 2), hrs[1] - 1.5 - (i % 2) * 0.5];
+      picks.forEach(function(h, j){
+        if (p.slots.indexOf(h) !== -1) h += 0.5;
+        var n = i * 2 + j;
+        if (n > 5) return;
+        list.push({day:d, hour:h, service:p.services[n % p.services.length].name,
+          staff: p.bookNoun === 'reservation' ? null : p.staff[n % p.staff.length].name,
+          name:SAMPLE_NAMES[n], src: n % 2 ? 'online' : 'text', sample:true});
+      });
+    });
+    BOOKINGS[key] = list;
+  }
+  function capacity(key){ return PROFILES[key].bookNoun === 'reservation' ? 3 : PROFILES[key].staff.length; }
+  function slotFull(key, day, hour, who){
+    var list = (BOOKINGS[key] || []).filter(function(x){ return sameDay(x.day, day) && x.hour === hour; });
+    if (who && who !== 'Any available') return list.some(function(x){ return x.staff === who; });
+    return list.length >= capacity(key);
+  }
+  function addBooking(key, bk){ seedBookings(key); BOOKINGS[key].push(bk); renderCal(); }
+  function removeBookings(key, test){ BOOKINGS[key] = (BOOKINGS[key] || []).filter(function(x){ return !test(x); }); }
+  function parseWhen(label){
+    if (!label) return null;
+    var parts = String(label).split(' · ');
+    var m = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(parts[1] || '');
+    if (!m) return null;
+    var hour = (+m[1] % 12) + (m[3].toUpperCase() === 'PM' ? 12 : 0) + (m[2] ? +m[2] / 60 : 0);
+    var base = new Date(); base.setHours(12,0,0,0);
+    for (var i = 0; i < 30; i++){
+      var d = new Date(base); d.setDate(base.getDate() + i);
+      if (dayLabel(d) === parts[0]) return {day:d, hour:Math.round(hour * 4) / 4};
+    }
+    return null;
+  }
+  function renderCal(){
+    var box = document.getElementById('ownerCal');
+    if (!box || !state) return;
+    var list = (BOOKINGS[state.key] || []).slice().sort(function(a, b){ return (a.day - b.day) || (a.hour - b.hour); });
+    box.innerHTML = '';
+    if (!list.length){ box.appendChild(el('p', 'oc-empty', 'No bookings yet.')); return; }
+    list.forEach(function(x){
+      var item = el('div', 'feed-item');
+      var ic = el('div', 'fi-icon'); ic.innerHTML = ICONS.cal;
+      var body = el('div');
+      body.appendChild(el('b', null, fmtHour(x.hour) + ' · ' + x.service));
+      body.appendChild(el('span', null, x.name + (x.staff ? ' · with ' + x.staff : '') + ' · ' + (x.src === 'online' ? 'Booked online' : x.src === 'call' ? 'Booked by phone' : 'Booked by text')));
+      item.appendChild(ic); item.appendChild(body); item.appendChild(el('time', null, dayLabel(x.day)));
+      box.appendChild(item);
+    });
+  }
+
+  /* ---------- online scheduler on the shop site ---------- */
+  var sched = {};
+  function pressIn(group, b){
+    group.querySelectorAll('[aria-pressed]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
+  }
+  function renderScheduler(key){
+    var p = PROFILES[key], isRes = p.bookNoun === 'reservation';
+    seedBookings(key);
+    sched = {key:key, svc:null, who:'Any available', day:null, hour:null};
+    document.getElementById('schedHead').textContent = isRes ? 'Reserve your table online.' : 'Book online in under a minute.';
+    document.getElementById('schedSub').textContent = isRes
+      ? 'Pick your party size, a night and an open time. It goes straight onto our reservation book, and you get a reminder text the day before.'
+      : 'Pick a service, a day and an open time. The calendar only shows real openings, it goes straight onto our schedule, and you get a reminder text the day before.';
+    var n = 1;
+    document.getElementById('schedSvcLabel').textContent = (n++) + '. ' + (isRes ? 'Party size' : 'Choose a service');
+    document.getElementById('schedWhoWrap').hidden = isRes;
+    if (!isRes) document.getElementById('schedWhoLabel').textContent = (n++) + '. Choose who';
+    document.getElementById('schedDayLabel').textContent = (n++) + '. Pick a day';
+    document.getElementById('schedTimeLabel').textContent = (n++) + '. Pick a time';
+    document.getElementById('schedYouLabel').textContent = (n++) + '. Your details';
+    document.getElementById('schedConfirm').textContent = isRes ? 'Confirm reservation' : 'Confirm booking';
+    var sv = document.getElementById('schedSvc'); sv.innerHTML = '';
+    p.services.forEach(function(s){
+      var b = el('button', 'sched-opt'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('b', null, s.name)); b.appendChild(el('span', null, s.priceNote + ' · ' + s.dur));
+      b.addEventListener('click', function(){ sched.svc = s; pressIn(sv, b); updateSched(); });
+      sv.appendChild(b);
+    });
+    var wv = document.getElementById('schedWho'); wv.innerHTML = '';
+    if (!isRes){
+      ['Any available'].concat(p.staff.map(function(s){ return s.name; })).forEach(function(name, i){
+        var b = el('button', 'sched-chip', name); b.type = 'button'; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){ sched.who = name; sched.hour = null; pressIn(wv, b); drawTimes(); updateSched(); });
+        wv.appendChild(b);
+      });
+    }
+    var dv = document.getElementById('schedDays'); dv.innerHTML = '';
+    var base = new Date(); base.setHours(12,0,0,0);
+    for (var i = 1; i <= 14; i++){
+      (function(d){
+        var open = p.hours[d.getDay()];
+        var b = el('button', 'sched-day'); b.type = 'button'; b.disabled = !open; b.setAttribute('aria-pressed', 'false');
+        b.appendChild(el('span', null, d.toLocaleDateString('en-US', {weekday:'short'})));
+        b.appendChild(el('b', null, String(d.getDate())));
+        b.appendChild(el('small', null, open ? d.toLocaleDateString('en-US', {month:'short'}) : 'Closed'));
+        b.setAttribute('aria-label', dayLabel(d) + (open ? '' : ', closed'));
+        b.addEventListener('click', function(){ sched.day = d; sched.hour = null; pressIn(dv, b); drawTimes(); updateSched(); });
+        dv.appendChild(b);
+      })(new Date(base.getFullYear(), base.getMonth(), base.getDate() + i, 12));
+    }
+    document.getElementById('schedForm').hidden = false;
+    document.getElementById('schedDone').hidden = true;
+    document.getElementById('schedMsg').textContent = '';
+    drawTimes(); updateSched();
+  }
+  function drawTimes(){
+    var p = PROFILES[sched.key], tv = document.getElementById('schedTimes'); tv.innerHTML = '';
+    if (!sched.day){ tv.appendChild(el('p', 'sched-hint', 'Pick a day to see open times.')); return; }
+    var hrs = p.hours[sched.day.getDay()], last = hrs[1] - (p.bookNoun === 'reservation' ? 0.5 : 1), free = 0;
+    for (var h = hrs[0]; h <= last; h += 0.5){
+      (function(h){
+        var full = slotFull(sched.key, sched.day, h, sched.who);
+        var b = el('button', 'sched-time', fmtHour(h)); b.type = 'button'; b.disabled = full;
+        b.setAttribute('aria-pressed', 'false');
+        if (full) b.setAttribute('aria-label', fmtHour(h) + ', booked');
+        b.addEventListener('click', function(){ sched.hour = h; pressIn(tv, b); updateSched(); });
+        tv.appendChild(b);
+        if (!full) free++;
+      })(h);
+    }
+    if (!free){ tv.innerHTML = ''; tv.appendChild(el('p', 'sched-hint', 'Fully booked that day. Try another day.')); }
+  }
+  function updateSched(){
+    var p = PROFILES[sched.key], isRes = p.bookNoun === 'reservation';
+    var ready = sched.svc && sched.day && sched.hour != null;
+    document.getElementById('schedSummary').textContent = ready
+      ? sched.svc.name + (isRes || sched.who === 'Any available' ? '' : ' with ' + sched.who) + ', ' + dayLabel(sched.day) + ' at ' + fmtHour(sched.hour)
+      : 'Choose ' + (isRes ? 'a party size' : 'a service') + ', a day and a time.';
+    document.getElementById('schedConfirm').disabled = !ready;
+  }
+  function freeStaff(key, day, hour){
+    var taken = (BOOKINGS[key] || []).filter(function(x){ return sameDay(x.day, day) && x.hour === hour; }).map(function(x){ return x.staff; });
+    var f = PROFILES[key].staff.filter(function(s){ return taken.indexOf(s.name) === -1; })[0];
+    return f ? f.name : null;
+  }
+  document.getElementById('schedForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var p = PROFILES[sched.key], isRes = p.bookNoun === 'reservation';
+    var name = document.getElementById('schedName').value.trim(), phone = document.getElementById('schedPhone').value.trim();
+    var msg = document.getElementById('schedMsg');
+    if (!sched.svc || !sched.day || sched.hour == null){ msg.textContent = 'Choose ' + (isRes ? 'a party size' : 'a service') + ', a day and a time first.'; return; }
+    if (!name){ msg.textContent = 'Add your name so we know who’s coming.'; document.getElementById('schedName').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 10){ msg.textContent = 'Add a 10-digit mobile number for your confirmation text.'; document.getElementById('schedPhone').focus(); return; }
+    if (slotFull(sched.key, sched.day, sched.hour, sched.who)){ msg.textContent = 'That time was just taken. Pick another time.'; drawTimes(); return; }
+    msg.textContent = '';
+    var staff = isRes ? null : (sched.who === 'Any available' ? freeStaff(sched.key, sched.day, sched.hour) : sched.who);
+    var when = dayLabel(sched.day) + ' at ' + fmtHour(sched.hour);
+    addBooking(sched.key, {day:sched.day, hour:sched.hour, service:sched.svc.name, staff:staff, name:name, src:'online'});
+    ownerEvent('cal', 'Booked online: ' + sched.svc.name, name + ' · ' + when + (staff ? ' · with ' + staff : '') + ' — added to your schedule.');
+    ownerEvent('bell', 'Reminder scheduled', 'A reminder text will go out the day before ' + name.split(' ')[0] + '’s ' + p.bookNoun + '.');
+    document.getElementById('schedOkTag').textContent = isRes ? 'Reservation confirmed' : 'Booking confirmed';
+    document.getElementById('schedDoneText').textContent = name.split(' ')[0] + ', you’re booked: ' + sched.svc.name + (staff ? ' with ' + staff : '') + ' on ' + when + '. A confirmation text is on its way, and a reminder goes out the day before. It’s already on the shop’s schedule.';
+    document.getElementById('schedForm').hidden = true;
+    document.getElementById('schedDone').hidden = false;
+  });
+  document.getElementById('schedAgain').addEventListener('click', function(){
+    document.getElementById('schedName').value = ''; document.getElementById('schedPhone').value = '';
+    renderScheduler(sched.key);
+  });
+  document.getElementById('schedSeeCal').addEventListener('click', function(){
+    var c = document.getElementById('ownerCal');
+    if (c) c.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+  });
+  document.querySelectorAll('[data-shop-schedule]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById('shop-schedule');
+      if (t) t.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    });
+  });
+
+
+  /* ---------- AI phone call demo ---------- */
+  var callRun = 0, callTimer = null, callSecs = 0;
+  function mmss(n){ return Math.floor(n / 60) + ':' + (n % 60 < 10 ? '0' : '') + (n % 60); }
+  function cancelCall(){
+    callRun++; clearInterval(callTimer);
+    var ui = document.getElementById('callUI'); if (ui) ui.hidden = true;
+    busy = false;
+  }
+  function startCall(){
+    var cu = document.getElementById('callUI');
+    if (cu && !cu.hidden) return;
+    if (busy){ setTimeout(startCall, 600); return; }
+    var p = state.profile, key = state.key, run = ++callRun, isRes = p.bookNoun === 'reservation';
+    var ui = document.getElementById('callUI'), log = document.getElementById('callLog'), st = document.getElementById('callStatus');
+    var day = null, slots = [];
+    nextOpenDays(8, 1).some(function(d){ var s = slotsForDay(d); if (s.length >= 2){ day = d; slots = s; return true; } return false; });
+    if (!day){ addMsg('No openings this week for the call demo. Try Restart.', 'sys'); return; }
+    var pick = slots[1], dname = day.toLocaleDateString('en-US', {weekday:'long'});
+    var t1 = fmtHour(slots[0].hour), t2 = fmtHour(pick.hour);
+    var svc = p.services[isRes ? 1 : 0], staff = isRes ? null : freeStaff(key, day, pick.hour);
+    var caller = 'Morgan Lee';
+    var lines = [
+      ['ai', 'Thanks for calling ' + p.name.replace(/\.$/, '') + '. This is the virtual receptionist. How can I help you today?'],
+      ['cust', isRes ? 'Hi, do you have a table ' + dname + ' night?' : 'Hi, do you have anything open ' + dname + '?'],
+      ['ai', dname + ' I have ' + t1 + ' or ' + t2 + '. Which works better for you?'],
+      ['cust', t2 + ' works. ' + (isRes ? 'It’s for four people.' : 'It’s for a ' + svc.name.toLowerCase() + '.')],
+      ['ai', 'Perfect. ' + svc.name + ' on ' + dname + ' at ' + t2 + (staff ? ' with ' + staff : '') + '. What name should I put it under?'],
+      ['cust', caller + '.'],
+      ['ai', 'You’re all set, Morgan. I’ll text you a confirmation right now and a reminder the day before. Anything else?'],
+      ['cust', 'Nope, that’s it. Thanks!'],
+      ['ai', 'Thanks for calling. See you ' + dname + '!']
+    ];
+    busy = true; setChips([]);
+    document.getElementById('callAvatar').textContent = p.initials;
+    document.getElementById('callName').textContent = p.name;
+    log.innerHTML = ''; st.textContent = 'Incoming call…'; ui.hidden = false;
+    ownerEvent('phone', 'Incoming call', 'The AI receptionist answered on the first ring.');
+    setTimeout(function(){
+      if (run !== callRun) return;
+      callSecs = 0; st.textContent = 'AI answered · 0:00';
+      callTimer = setInterval(function(){ callSecs++; st.textContent = 'AI answered · ' + mmss(callSecs); }, 1000);
+      step(0);
+    }, reduced ? 100 : 1300);
+    function step(i){
+      if (run !== callRun) return;
+      if (i >= lines.length){ finish(); return; }
+      var row = el('div', 'call-line ' + lines[i][0]);
+      row.appendChild(el('small', null, lines[i][0] === 'ai' ? 'AI receptionist' : 'Caller'));
+      row.appendChild(el('p', null, lines[i][1]));
+      log.appendChild(row); log.scrollTop = log.scrollHeight;
+      if (i === 6){
+        addBooking(key, {day:day, hour:pick.hour, service:svc.name, staff:staff, name:caller, src:'call'});
+        ownerEvent('cal', 'Booked by phone: ' + svc.name, caller + ' · ' + dayLabel(day) + ' · ' + t2 + (staff ? ' · with ' + staff : '') + ' — added to your schedule.');
+        var n = el('div', 'call-line note', 'Added to the schedule'); log.appendChild(n);
+      }
+      setTimeout(function(){ step(i + 1); }, reduced ? 200 : 900 + lines[i][1].length * 26);
+    }
+    function finish(){
+      clearInterval(callTimer);
+      var len = mmss(Math.max(callSecs, 1));
+      st.textContent = 'Call ended · ' + len;
+      ownerEvent('msg', 'Call summary', caller + ' · ' + len + ' call · booked ' + svc.name + ', ' + dayLabel(day) + ' at ' + t2 + '. Confirmation text sent.');
+      setTimeout(function(){
+        if (run !== callRun) return;
+        ui.hidden = true; busy = false;
+        addMsg('Call ended · ' + len + ' · answered by the AI', 'sys');
+        aiSay('Hi Morgan, this is ' + p.name.replace(/\.$/, '') + '. You’re confirmed for ' + svc.name + ' on ' + dayLabel(day) + ' at ' + t2 + (staff ? ' with ' + staff : '') + '. Reply here if you need to change anything.', promptChips());
+      }, reduced ? 200 : 1600);
+    }
+  }
+  document.getElementById('callEnd').addEventListener('click', function(){
+    var was = callRun; cancelCall();
+    if (was) { addMsg('Call ended', 'sys'); setChips(promptChips()); }
+  });
+
   function openShop(key){
     if (!PROFILES[key]) return;
     renderShop(key);
@@ -2419,6 +2813,7 @@
     document.getElementById('shopChatSlot').appendChild(phoneEl);
     document.getElementById('shopOwnerSlot').appendChild(ownerEl);
     initProfile(key);
+    renderScheduler(key);
     var de = document.documentElement, prevSB = de.style.scrollBehavior;
     de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.style.scrollBehavior = prevSB;
     try { history.replaceState(null, '', '#demo-' + key); } catch (e) {}
@@ -2426,7 +2821,7 @@
   function closeShop(){
     document.body.classList.remove('shop-mode');
     shopOpen = false;
-    document.title = 'Zaie Builds — Websites that answer back | Sarasota, FL';
+    document.title = 'Zaie Builds — Websites that answer back';
     phoneHome.parentNode.insertBefore(phoneEl, phoneHome.nextSibling);
     ownerHome.parentNode.insertBefore(ownerEl, ownerHome.nextSibling);
     initProfile(state ? state.key : 'tattoo');
@@ -2495,6 +2890,8 @@
     });
     phoneEl.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
   }
+  document.getElementById('aiCall').addEventListener('click', startCall);
+  document.getElementById('shopAiCall').addEventListener('click', startCall);
   document.getElementById('missedCall').addEventListener('click', missedCall);
   document.getElementById('autoBook').addEventListener('click', autoBook);
   document.getElementById('shopMissedCall').addEventListener('click', missedCall);
